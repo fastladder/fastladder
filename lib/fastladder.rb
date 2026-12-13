@@ -11,7 +11,7 @@ module Fastladder
   REDIRECT_LIMIT = 5
 
   module ClassMethods
-    attr_reader :http_proxy, :http_proxy_except_hosts, :crawler_user_agent
+    attr_reader :http_proxy, :http_proxy_except_hosts
 
     def http_open_timeout
       @http_open_timeout || 60
@@ -21,12 +21,15 @@ module Fastladder
       @http_read_timeout || 60
     end
 
+    def crawler_user_agent
+      @crawler_user_agent || "Fastladder FeedFetcher/#{Fastladder::Version} (http://fastladder.org/)"
+    end
+
     def configure(&block)
       @http_proxy ||= nil
       @http_proxy_except_hosts ||= []
       @http_open_timeout ||= 60
       @http_read_timeout ||= 60
-      @crawler_user_agent ||= "Fastladder FeedFetcher/#{Fastladder::Version} (http://fastladder.org/)"
       block.call(self)
     end
 

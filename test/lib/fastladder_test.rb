@@ -52,6 +52,14 @@ class FastladderTest < ActiveSupport::TestCase
     assert_not_requested :get, "http://example.com"
   end
 
+  test "fetch sends the default User-Agent when not configured" do
+    Fastladder.crawler_user_agent = nil
+    stub_request(:get, "http://example.com/feed.xml")
+
+    Fastladder.fetch("http://example.com/feed.xml")
+    assert_requested :get, "http://example.com/feed.xml", headers: { "User-Agent" => /\AFastladder FeedFetcher\// }
+  end
+
   test "fetch raises for a private address" do
     assert_raises Fastladder::UrlValidator::UnsafeUrlError do
       Fastladder.fetch("http://169.254.169.254/latest/meta-data/")
