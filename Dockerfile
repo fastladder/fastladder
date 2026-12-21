@@ -17,7 +17,11 @@ ENV RAILS_ENV="production" \
 
 # Install packages needed to build gems
 RUN apt-get update -qq && \
-    apt-get install --no-install-recommends -y build-essential git libvips pkg-config libpq-dev libsqlite3-dev libmariadb-dev imagemagick  libyaml-dev
+    apt-get install --no-install-recommends -y build-essential git libvips pkg-config libpq-dev libsqlite3-dev libmariadb-dev imagemagick  libyaml-dev libjemalloc2 && \
+    ln -s /usr/lib/$(uname -m)-linux-gnu/libjemalloc.so.2 /usr/local/lib/libjemalloc.so
+
+# Use jemalloc to speed up memory allocation
+ENV LD_PRELOAD="/usr/local/lib/libjemalloc.so"
 
 # Install application gems
 COPY Gemfile Gemfile.lock ./
