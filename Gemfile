@@ -41,6 +41,6 @@ gem "propshaft", "~> 1.3.2"
 
 gem "ostruct", "~> 0.6.3"
 
-gem "stringio", "3.2.0"
+gem "stringio", "3.2.3"
 
 
